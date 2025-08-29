@@ -1,0 +1,54 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Inventory Management</h1>
+      <h2>Sign In</h2>
+    </div>
+    
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          [(ngModel)]="credentials.username"
+          name="username"
+          required
+          class="form-control"
+          placeholder="Enter any name (e.g., Priya Rani)"
+          [disabled]="isLoading">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="credentials.password"
+          name="password"
+          required
+          class="form-control"
+          placeholder="Enter numbers only (e.g., 12345)"
+          [disabled]="isLoading">
+      </div>
+      
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+      
+      <button
+        type="submit"
+        class="login-btn"
+        [disabled]="!loginForm.form.valid || isLoading">
+        @if (isLoading) {
+          <span class="loading-spinner"></span>
+          Signing In...
+        } @else {
+          Login
+        }
+      </button>
+    </form>
+  </div>
+</div>

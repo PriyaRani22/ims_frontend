@@ -1,0 +1,75 @@
+<div class="categories-container">
+  <div class="header">
+    <h1>Categories Management</h1>
+    <button class="btn btn-primary" (click)="openForm()">
+      <span class="icon">+</span> Add Category
+    </button>
+  </div>
+
+  <div class="categories-grid">
+    @for (category of categories; track category.id) {
+      <div class="category-card">
+        <div class="category-header">
+          <h3>{{ category.name }}</h3>
+          <div class="actions">
+            <button class="btn-icon edit" (click)="openForm(category)">
+              ✏️
+            </button>
+            <button class="btn-icon delete" (click)="deleteCategory(category.id!)">
+              🗑️
+            </button>
+          </div>
+        </div>
+        <div class="category-info">
+          <span class="category-id">ID: {{ category.id }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (categories.length === 0) {
+    <div class="empty-state">
+      <h3>No Categories Found</h3>
+      <p>Start by adding your first category to organize your products.</p>
+      <button class="btn btn-primary" (click)="openForm()">
+        Add First Category
+      </button>
+    </div>
+  }
+
+  <!-- Form Modal -->
+  @if (showForm) {
+    <div class="modal-overlay" (click)="closeForm()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ isEditing ? 'Edit Category' : 'Add New Category' }}</h2>
+          <button class="close-btn" (click)="closeForm()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form (ngSubmit)="saveCategory()" #categoryForm="ngForm">
+            <div class="form-group">
+              <label for="name">Category Name</label>
+              <input 
+                id="name" 
+                type="text" 
+                [(ngModel)]="currentCategory.name" 
+                name="name" 
+                required 
+                class="form-control"
+                placeholder="Enter category name...">
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" (click)="closeForm()">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="!categoryForm.form.valid">
+                {{ isEditing ? 'Update' : 'Create' }} Category
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+</div>

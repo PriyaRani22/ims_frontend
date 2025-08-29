@@ -1,0 +1,6 @@
+@if (authService.isLoggedIn()) {
+  <app-top-nav></app-top-nav>
+}
+<div class="main-content" [class.no-nav]="!authService.isLoggedIn()">
+  <router-outlet />
+</div>

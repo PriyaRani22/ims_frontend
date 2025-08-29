@@ -1,0 +1,93 @@
+<div class="dashboard-container">
+  <div class="welcome-section">
+    <h1>Welcome to Inventory Management System</h1>
+    <p>Overview of your inventory status and quick actions</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card products">
+      <div class="stat-content">
+        <div class="stat-number">{{ stats.totalProducts }}</div>
+        <div class="stat-label">Total Products</div>
+      </div>
+      <div class="stat-icon">📎</div>
+    </div>
+
+    <div class="stat-card categories">
+      <div class="stat-content">
+        <div class="stat-number">{{ stats.totalCategories }}</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-icon">📁</div>
+    </div>
+
+    <div class="stat-card suppliers">
+      <div class="stat-content">
+        <div class="stat-number">{{ stats.totalSuppliers }}</div>
+        <div class="stat-label">Suppliers</div>
+      </div>
+      <div class="stat-icon">🏢</div>
+    </div>
+
+    <div class="stat-card low-stock">
+      <div class="stat-content">
+        <div class="stat-number">{{ stats.lowStockProducts }}</div>
+        <div class="stat-label">Low Stock Items</div>
+      </div>
+      <div class="stat-icon">⚠️</div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/products" class="action-card">
+        <div class="action-icon">📎</div>
+        <div class="action-content">
+          <h3>Manage Products</h3>
+          <p>Add, edit, or remove products from your inventory</p>
+        </div>
+      </a>
+
+      <a routerLink="/categories" class="action-card">
+        <div class="action-icon">📁</div>
+        <div class="action-content">
+          <h3>Manage Categories</h3>
+          <p>Organize products by creating and managing categories</p>
+        </div>
+      </a>
+
+      <a routerLink="/suppliers" class="action-card">
+        <div class="action-icon">🏢</div>
+        <div class="action-content">
+          <h3>Manage Suppliers</h3>
+          <p>Keep track of your product suppliers and their contact info</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  @if (recentProducts.length > 0) {
+    <div class="recent-products">
+      <h2>Recent Products</h2>
+      <div class="products-list">
+        @for (product of recentProducts; track product.id) {
+          <div class="product-item">
+            <div class="product-info">
+              <div class="product-name">{{ product.name }}</div>
+              <div class="product-details">
+                Qty: {{ product.quantity }} | Price: ${{ product.price | number:'1.2-2' }}
+              </div>
+            </div>
+            <div class="product-status" [class.low-stock]="product.quantity < 10">
+              {{ product.quantity < 10 ? 'Low Stock' : 'In Stock' }}
+            </div>
+          </div>
+        }
+      </div>
+      <div class="view-all">
+        <a routerLink="/products" class="btn btn-outline">View All Products</a>
+      </div>
+    </div>
+  }
+</div>
